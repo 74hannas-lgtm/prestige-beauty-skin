@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bannière – Prestige Beauty Skin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 48px;
+      padding: 48px 24px;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .label {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* ══════════════════════════════════
+       MODÈLE 1 – Élégant Rose Gold
+    ══════════════════════════════════ */
+    .banner-1 {
+      position: relative;
+      width: 1200px;
+      max-width: 100%;
+      height: 400px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #1c0f0a 0%, #3d1f14 40%, #2a1209 100%);
+      display: flex;
+      align-items: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    }
+
+    .banner-1 .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .banner-1 .orb-1 {
+      width: 500px; height: 500px;
+      top: -100px; right: -80px;
+      background: radial-gradient(circle, rgba(212,165,116,0.18) 0%, transparent 70%);
+    }
+    .banner-1 .orb-2 {
+      width: 300px; height: 300px;
+      bottom: -80px; left: 200px;
+      background: radial-gradient(circle, rgba(212,165,116,0.10) 0%, transparent 70%);
+    }
+
+    .banner-1 .content {
+      position: relative;
+      z-index: 2;
+      padding: 0 72px;
+      flex: 1;
+    }
+
+    .banner-1 .eyebrow {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #d4a574;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212,165,116,0.3);
+    }
+
+    .banner-1 h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: #f5ece4;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .banner-1 h1 em {
+      font-style: italic;
+      color: #d4a574;
+    }
+
+    .banner-1 .sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(245,236,228,0.55);
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+
+    .banner-1 .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid #d4a574;
+      color: #d4a574;
+      padding: 14px 32px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .banner-1 .cta:hover {
+      background: #d4a574;
+      color: #1c0f0a;
+    }
+    .banner-1 .cta svg { transition: transform 0.3s; }
+    .banner-1 .cta:hover svg { transform: translateX(4px); }
+
+    .banner-1 .visual {
+      position: relative;
+      z-index: 2;
+      width: 380px;
+      flex-shrink: 0;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* produits en silhouette décorative */
+    .banner-1 .visual svg {
+      height: 105%;
+      width: auto;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    }
+
+    .banner-1 .gold-line {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, #d4a574 30%, #d4a574 70%, transparent);
+    }
+
+    /* badge promo */
+    .banner-1 .badge {
+      position: absolute;
+      top: 32px; right: 32px;
+      z-index: 3;
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 1px solid #d4a574;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #d4a574;
+      font-family: 'Jost', sans-serif;
+    }
+    .banner-1 .badge .pct { font-size: 1.3rem; font-weight: 600; line-height: 1; }
+    .banner-1 .badge .off { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    /* ══════════════════════════════════
+       MODÈLE 2 – Épuré Blanc Minimaliste
+    ══════════════════════════════════ */
+    .banner-2 {
+      position: relative;
+      width: 1200px;
+      max-width: 100%;
+      height: 400px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #faf8f5;
+      display: flex;
+      align-items: stretch;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+    }
+
+    .banner-2 .left-panel {
+      width: 55%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 64px;
+    }
+
+    .banner-2 .tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: #b5936a;
+      margin-bottom: 20px;
+    }
+
+    .banner-2 h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .banner-2 h1 span { color: #b5936a; }
+
+    .banner-2 p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: #666;
+      line-height: 1.7;
+      max-width: 340px;
+      margin-bottom: 32px;
+    }
+
+    .banner-2 .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .banner-2 .btn-primary {
+      background: #1a1a1a;
+      color: #faf8f5;
+      padding: 14px 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .banner-2 .btn-link {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #999;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .banner-2 .right-panel {
+      width: 45%;
+      position: relative;
+      background: linear-gradient(135deg, #f0ebe3 0%, #e8ddd0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .banner-2 .right-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 60% 30%, rgba(181,147,106,0.15) 0%, transparent 60%);
+    }
+
+    .banner-2 .divider {
+      position: absolute;
+      left: 0; top: 10%; bottom: 10%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #c9a882 50%, transparent);
+    }
+
+    .banner-2 .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .banner-2 .prod-pill {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-2 .prod-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .banner-2 .prod-info { line-height: 1.3; }
+    .banner-2 .prod-brand { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+    .banner-2 .prod-name { font-size: 0.68rem; font-weight: 400; color: #333; }
+
+    /* ══════════════════════════════════
+       MODÈLE 3 – Gradient Moderne Vert/K-Beauty
+    ══════════════════════════════════ */
+    .banner-3 {
+      position: relative;
+      width: 1200px;
+      max-width: 100%;
+      height: 400px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d2818 0%, #1a4a2a 50%, #0f3020 100%);
+      display: flex;
+      align-items: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    }
+
+    .banner-3 .geo {
+      position: absolute;
+      pointer-events: none;
+    }
+    .banner-3 .geo-1 {
+      top: -60px; left: -60px;
+      width: 280px; height: 280px;
+      border: 1px solid rgba(180,220,160,0.12);
+      border-radius: 50%;
+    }
+    .banner-3 .geo-2 {
+      top: 20px; left: 20px;
+      width: 160px; height: 160px;
+      border: 1px solid rgba(180,220,160,0.08);
+      border-radius: 50%;
+    }
+    .banner-3 .geo-3 {
+      bottom: -80px; right: 320px;
+      width: 240px; height: 240px;
+      border: 1px solid rgba(180,220,160,0.10);
+      border-radius: 50%;
+    }
+
+    .banner-3 .content {
+      position: relative;
+      z-index: 2;
+      padding: 0 72px;
+      flex: 1;
+    }
+
+    .banner-3 .pill {
+      display: inline-block;
+      background: rgba(180,220,100,0.15);
+      border: 1px solid rgba(180,220,100,0.35);
+      color: #b4dc64;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .banner-3 h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      font-weight: 300;
+      color: #f0f8ec;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .banner-3 h1 strong {
+      font-weight: 600;
+      color: #b4dc64;
+    }
+
+    .banner-3 .desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(240,248,236,0.55);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 36px;
+    }
+
+    .banner-3 .actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .banner-3 .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .banner-3 .btn-solid {
+      background: #b4dc64;
+      color: #0d2818;
+    }
+    .banner-3 .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(180,220,100,0.4);
+      color: rgba(240,248,236,0.7);
+    }
+
+    .banner-3 .visual-right {
+      position: relative;
+      z-index: 2;
+      width: 340px;
+      flex-shrink: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .banner-3 .product-card-mini {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(180,220,100,0.2);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 240px;
+    }
+
+    .banner-3 .featured-badge {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #b4dc64;
+      font-weight: 500;
+    }
+
+    .banner-3 .product-img-placeholder {
+      height: 120px;
+      background: linear-gradient(135deg, rgba(180,220,100,0.1), rgba(180,220,100,0.05));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: rgba(180,220,100,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .banner-3 .product-info-mini .brand {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,248,236,0.4);
+    }
+    .banner-3 .product-info-mini .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: #f0f8ec;
+      line-height: 1.2;
+    }
+    .banner-3 .product-info-mini .price {
+      font-size: 0.75rem;
+      color: #b4dc64;
+      font-weight: 500;
+    }
+
+    .labels-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 1200px;
+      max-width: 100%;
+    }
+    .labels-row .model-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+    .labels-row .line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Label modèle 1 -->
+  <div class="labels-row">
+    <span class="model-label">Modèle 1 — Luxe Sombre / Rose Gold</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- ═══════════════ BANNIÈRE 1 ═══════════════ -->
+  <div class="banner-1">
+    <div class="gold-line"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="content">
+      <span class="eyebrow">Prestige Beauty Skin &nbsp;·&nbsp; K-Beauty Expertise</span>
+      <h1>Votre peau mérite<br>le <em>meilleur</em>.</h1>
+      <p class="sub">Soins d'exception · Ingrédients cliniquement prouvés</p>
+      <a class="cta" href="#">
+        Découvrir la collection
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+          <path d="M1 5h14M10 1l5 4-5 4" stroke="#d4a574" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="visual">
+      <!-- Silhouettes produits décoratives -->
+      <svg viewBox="0 0 220 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tube (Cellmax) -->
+        <rect x="70" y="30" width="36" height="130" rx="8" fill="url(#g1)" opacity="0.9"/>
+        <rect x="82" y="158" width="12" height="30" rx="4" fill="#c8c8b0" opacity="0.8"/>
+        <rect x="68" y="24" width="40" height="14" rx="4" fill="#d8d8c0" opacity="0.9"/>
+        <rect x="72" y="34" width="32" height="12" rx="2" fill="#b8d840" opacity="0.7"/>
+        <!-- Jar (Collagen Cream) -->
+        <ellipse cx="145" cy="280" rx="40" ry="12" fill="#e8708090" opacity="0.6"/>
+        <rect x="105" y="250" width="80" height="36" rx="12" fill="url(#g2)" opacity="0.9"/>
+        <rect x="108" y="240" width="74" height="16" rx="8" fill="#f090a0" opacity="0.8"/>
+        <!-- Dropper (Anua) -->
+        <rect x="22" y="200" width="28" height="100" rx="10" fill="url(#g3)" opacity="0.9"/>
+        <rect x="30" y="195" width="12" height="14" rx="4" fill="#a8d090" opacity="0.8"/>
+        <circle cx="36" cy="192" r="5" fill="#80c060" opacity="0.9"/>
+        <!-- Toner (Medicube) -->
+        <rect x="155" y="120" width="42" height="130" rx="14" fill="url(#g4)" opacity="0.9"/>
+        <ellipse cx="176" cy="118" rx="21" ry="8" fill="#e0a090" opacity="0.9"/>
+        <defs>
+          <linearGradient id="g1" x1="70" y1="30" x2="106" y2="160" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8e8d8"/>
+            <stop offset="100%" stop-color="#b8b8a0"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="105" y1="250" x2="185" y2="286" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f0a0b0"/>
+            <stop offset="100%" stop-color="#d07080"/>
+          </linearGradient>
+          <linearGradient id="g3" x1="22" y1="200" x2="50" y2="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c8e890"/>
+            <stop offset="100%" stop-color="#80b840"/>
+          </linearGradient>
+          <linearGradient id="g4" x1="155" y1="120" x2="197" y2="250" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f0c8b8"/>
+            <stop offset="100%" stop-color="#d09080"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="pct">-20%</span>
+      <span class="off">Offre</span>
+    </div>
+  </div>
+
+  <!-- Label modèle 2 -->
+  <div class="labels-row">
+    <span class="model-label">Modèle 2 — Épuré Blanc / Minimaliste</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- ═══════════════ BANNIÈRE 2 ═══════════════ -->
+  <div class="banner-2">
+    <div class="left-panel">
+      <p class="tag">Nouvelle collection · Printemps 2025</p>
+      <h1>La science<br>au service<br>de votre <span>beauté</span>.</h1>
+      <p>Des formules actives d'exception, soigneusement sélectionnées pour sublimer votre routine soin quotidienne.</p>
+      <div class="cta-group">
+        <button class="btn-primary">Acheter maintenant</button>
+        <span class="btn-link">En savoir plus</span>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="divider"></div>
+      <div class="products-grid">
+        <div class="prod-pill">
+          <div class="prod-dot" style="background:#c8d870;"></div>
+          <div class="prod-info">
+            <div class="prod-brand">Cellmax</div>
+            <div class="prod-name">Retinal Shot Booster</div>
+          </div>
+        </div>
+        <div class="prod-pill">
+          <div class="prod-dot" style="background:#f09090;"></div>
+          <div class="prod-info">
+            <div class="prod-brand">Pediouse</div>
+            <div class="prod-name">Triple Collagen Cream</div>
+          </div>
+        </div>
+        <div class="prod-pill">
+          <div class="prod-dot" style="background:#80c860;"></div>
+          <div class="prod-info">
+            <div class="prod-brand">Anua</div>
+            <div class="prod-name">Azelaic Acid 10+ Serum</div>
+          </div>
+        </div>
+        <div class="prod-pill">
+          <div class="prod-dot" style="background:#e0a898;"></div>
+          <div class="prod-info">
+            <div class="prod-brand">Medicube</div>
+            <div class="prod-name">Triple Collagen Toner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Label modèle 3 -->
+  <div class="labels-row">
+    <span class="model-label">Modèle 3 — K-Beauty Vert Moderne</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- ═══════════════ BANNIÈRE 3 ═══════════════ -->
+  <div class="banner-3">
+    <div class="geo geo-1"></div>
+    <div class="geo geo-2"></div>
+    <div class="geo geo-3"></div>
+
+    <div class="content">
+      <div class="pill">✦ K-Beauty · Ingrédients Actifs</div>
+      <h1>Révélez l'éclat<br>de votre <strong>peau.</strong></h1>
+      <p class="desc">Nos soins K-Beauty associent innovation scientifique et ingrédients naturels pour une peau visiblement transformée dès les premières semaines.</p>
+      <div class="actions">
+        <button class="btn btn-solid">Voir les produits</button>
+        <button class="btn btn-outline">Notre histoire →</button>
+      </div>
+    </div>
+
+    <div class="visual-right">
+      <div class="product-card-mini">
+        <span class="featured-badge">★ Best-seller</span>
+        <div class="product-img-placeholder">Anua</div>
+        <div class="product-info-mini">
+          <div class="brand">Anua · Sérum</div>
+          <div class="name">Azelaic Acid 10+<br>Hyaluron Serum</div>
+          <div class="price">34,90 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="label" style="padding-bottom:12px;">← Cliquez sur un modèle pour le choisir · Dites-moi lequel vous préférez →</p>
+
+</body>
+</html>
