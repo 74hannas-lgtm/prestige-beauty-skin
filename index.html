@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collier en Corail – Effet 3D</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at center, #1a0a00 0%, #0a0000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── Scene container ── */
+    .scene {
+      perspective: 900px;
+      perspective-origin: 50% 50%;
+    }
+
+    /* ── Card that actually tilts ── */
+    .card {
+      position: relative;
+      width: 640px;
+      height: 360px;
+      border-radius: 18px;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear, box-shadow 0.08s linear;
+      box-shadow:
+        0 30px 80px rgba(200, 50, 0, 0.45),
+        0 0 0 2px rgba(255,80,0,0.18);
+      cursor: none;
+    }
+
+    /* ── Base photo layer ── */
+    .layer-photo {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      transform: translateZ(0px);
+    }
+    .layer-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Gradient vignette ── */
+    .layer-vignette {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 70% 40%, transparent 30%, rgba(0,0,0,0.55) 100%),
+        linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      transform: translateZ(1px);
+      pointer-events: none;
+    }
+
+    /* ── Floating text layers ── */
+    .layer-text-top {
+      position: absolute;
+      left: 28px;
+      bottom: 88px;
+      transform: translateZ(40px);
+      pointer-events: none;
+    }
+    .layer-text-top span {
+      display: block;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow:
+        2px 2px 0 #000,
+        0 0 20px rgba(200,60,0,0.7);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .layer-text-bottom {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      transform: translateZ(60px);
+      pointer-events: none;
+    }
+    .layer-text-bottom span {
+      display: block;
+      color: #ff3b00;
+      font-size: 2.4rem;
+      font-weight: 900;
+      text-shadow:
+        2px 2px 0 #000,
+        0 0 30px rgba(255,60,0,0.9),
+        0 0 60px rgba(255,60,0,0.4);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Necklace glow orb (decorative depth element) ── */
+    .layer-glow {
+      position: absolute;
+      top: 60px;
+      right: 60px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,80,30,0.35) 0%, transparent 70%);
+      transform: translateZ(50px);
+      pointer-events: none;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.6; transform: translateZ(50px) scale(1); }
+      50%       { opacity: 1;   transform: translateZ(50px) scale(1.15); }
+    }
+
+    /* ── Shine overlay (follows cursor) ── */
+    .layer-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, transparent 65%);
+      transform: translateZ(2px);
+      pointer-events: none;
+      transition: background 0.05s;
+    }
+
+    /* ── Custom cursor ── */
+    .cursor {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,80,0,0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.05s, width 0.15s, height 0.15s;
+      z-index: 9999;
+    }
+
+    /* ── Title above ── */
+    .page-title {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      margin-bottom: 28px;
+    }
+
+    /* ── Hint below ── */
+    .hint {
+      margin-top: 24px;
+      color: rgba(255,255,255,0.18);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .card { width: 92vw; height: calc(92vw * 9/16); }
+      .layer-text-top span  { font-size: 1.2rem; }
+      .layer-text-bottom span { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <p class="page-title">Prestige Beauty Skin &nbsp;·&nbsp; Collection Corail</p>
+
+  <div class="scene" id="scene">
+    <div class="card" id="card">
+
+      <!-- Photo de base -->
+      <div class="layer-photo">
+        <img src="photo.jpg" alt="Collier en corail" id="photo" />
+      </div>
+
+      <!-- Vignette -->
+      <div class="layer-vignette"></div>
+
+      <!-- Lueur décorative autour du collier -->
+      <div class="layer-glow"></div>
+
+      <!-- Reflet dynamique -->
+      <div class="layer-shine" id="shine"></div>
+
+      <!-- Texte flottant ligne 1 -->
+      <div class="layer-text-top">
+        <span>regarde la beauté</span>
+      </div>
+
+      <!-- Texte flottant ligne 2 (plus en avant) -->
+      <div class="layer-text-bottom">
+        <span>de collier en corail</span>
+      </div>
+
+    </div><!-- /.card -->
+  </div><!-- /.scene -->
+
+  <p class="hint">Déplacez votre souris sur la photo</p>
+
+  <script>
+    const card  = document.getElementById('card');
+    const shine = document.getElementById('shine');
+    const cursor = document.getElementById('cursor');
+    const scene = document.getElementById('scene');
+
+    const MAX_ROT = 18;   // degrés max de rotation
+    const SCALE   = 1.04; // légère mise à l'échelle au survol
+
+    let rafId = null;
+    let targetRx = 0, targetRy = 0;
+    let currentRx = 0, currentRy = 0;
+    let hovering = false;
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function animate() {
+      currentRx = lerp(currentRx, targetRx, 0.10);
+      currentRy = lerp(currentRy, targetRy, 0.10);
+
+      card.style.transform =
+        `rotateX(${currentRx}deg) rotateY(${currentRy}deg) scale(${hovering ? SCALE : 1})`;
+
+      card.style.boxShadow = hovering
+        ? `${-currentRy * 2}px ${currentRx * 2}px 80px rgba(200,50,0,0.55),
+           0 0 0 2px rgba(255,80,0,0.22)`
+        : `0 30px 80px rgba(200,50,0,0.45), 0 0 0 2px rgba(255,80,0,0.18)`;
+
+      rafId = requestAnimationFrame(animate);
+    }
+    animate();
+
+    scene.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width  / 2;
+      const cy = rect.top  + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width  / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+
+      targetRy =  dx * MAX_ROT;
+      targetRx = -dy * MAX_ROT;
+
+      // Shine suit le curseur
+      const px = ((e.clientX - rect.left) / rect.width  * 100).toFixed(1);
+      const py = ((e.clientY - rect.top ) / rect.height * 100).toFixed(1);
+      shine.style.background =
+        `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.18) 0%, transparent 60%)`;
+    });
+
+    scene.addEventListener('mouseenter', () => { hovering = true; });
+    scene.addEventListener('mouseleave', () => {
+      hovering = false;
+      targetRx = 0;
+      targetRy = 0;
+      shine.style.background =
+        'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 65%)';
+    });
+
+    // Curseur personnalisé
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+
+    // Touch support (mobile)
+    scene.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const t = e.touches[0];
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width  / 2;
+      const cy = rect.top  + rect.height / 2;
+      const dx = (t.clientX - cx) / (rect.width  / 2);
+      const dy = (t.clientY - cy) / (rect.height / 2);
+      targetRy =  dx * MAX_ROT;
+      targetRx = -dy * MAX_ROT;
+    }, { passive: false });
+
+    scene.addEventListener('touchend', () => {
+      targetRx = 0;
+      targetRy = 0;
+    });
+
+    // Idle floating animation when mouse is not over the card
+    let idleTime = 0;
+    setInterval(() => {
+      if (!hovering) {
+        idleTime += 0.04;
+        targetRx = Math.sin(idleTime * 0.7) * 3;
+        targetRy = Math.cos(idleTime * 0.5) * 4;
+      }
+    }, 30);
+  </script>
+</body>
+</html>
