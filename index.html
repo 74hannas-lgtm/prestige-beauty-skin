@@ -45,12 +45,23 @@
       border-radius: 18px;
       overflow: hidden;
       transform: translateZ(0px);
+      background:
+        linear-gradient(135deg, #c4a882 0%, #8a7560 35%, #5a4a3a 55%, #3a2a1a 100%);
     }
     .layer-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .layer-placeholder {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      transform: translateZ(0px);
+      pointer-events: none;
     }
 
     /* ── Gradient vignette ── */
@@ -184,7 +195,50 @@
 
       <!-- Photo de base -->
       <div class="layer-photo">
-        <img src="photo.jpg" alt="Collier en corail" id="photo" />
+        <img src="photo.jpg" alt="Collier en corail" id="photo"
+             onerror="this.style.display='none'" />
+      </div>
+
+      <!-- Silhouette placeholder (visible si pas de photo) -->
+      <div class="layer-placeholder">
+        <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;border-radius:18px;">
+          <!-- Stone wall background -->
+          <rect width="640" height="360" fill="#8a7d6b"/>
+          <rect x="0" y="0" width="160" height="80" rx="4" fill="#9e9484" stroke="#7a7060" stroke-width="1"/>
+          <rect x="165" y="0" width="200" height="80" rx="4" fill="#a89e8e" stroke="#7a7060" stroke-width="1"/>
+          <rect x="370" y="0" width="140" height="80" rx="4" fill="#968c7c" stroke="#7a7060" stroke-width="1"/>
+          <rect x="515" y="0" width="130" height="80" rx="4" fill="#a49a8a" stroke="#7a7060" stroke-width="1"/>
+          <rect x="0" y="85" width="120" height="90" rx="4" fill="#a09688" stroke="#7a7060" stroke-width="1"/>
+          <rect x="125" y="85" width="180" height="90" rx="4" fill="#b0a696" stroke="#7a7060" stroke-width="1"/>
+          <rect x="310" y="85" width="150" height="90" rx="4" fill="#9a9080" stroke="#7a7060" stroke-width="1"/>
+          <rect x="465" y="85" width="180" height="90" rx="4" fill="#a89e8e" stroke="#7a7060" stroke-width="1"/>
+          <!-- Person silhouette -->
+          <ellipse cx="280" cy="100" rx="50" ry="55" fill="#5a4030"/>
+          <rect x="220" y="150" width="120" height="180" rx="20" fill="#2a1a0a"/>
+          <!-- Arm holding necklace -->
+          <path d="M340 200 Q400 170 440 120 Q445 115 440 110" stroke="#6a5040" stroke-width="20" fill="none" stroke-linecap="round"/>
+          <!-- Hand -->
+          <ellipse cx="440" cy="108" rx="18" ry="14" fill="#7a6050"/>
+          <!-- Coral necklace beads -->
+          <circle cx="440" cy="130" r="5" fill="#e83020"/>
+          <circle cx="436" cy="142" r="5" fill="#e83020"/>
+          <circle cx="438" cy="154" r="5" fill="#e83020"/>
+          <circle cx="434" cy="166" r="5" fill="#e83020"/>
+          <circle cx="436" cy="178" r="5" fill="#e83020"/>
+          <circle cx="432" cy="190" r="5" fill="#e83020"/>
+          <circle cx="434" cy="202" r="5" fill="#e83020"/>
+          <circle cx="430" cy="214" r="5" fill="#e83020"/>
+          <circle cx="432" cy="226" r="5" fill="#e83020"/>
+          <circle cx="428" cy="238" r="5" fill="#e83020"/>
+          <circle cx="435" cy="248" r="4" fill="#d02818"/>
+          <circle cx="442" cy="255" r="4" fill="#d02818"/>
+          <circle cx="450" cy="260" r="4" fill="#d02818"/>
+          <!-- Sunglasses on head -->
+          <rect x="255" y="58" width="50" height="14" rx="7" fill="#222" opacity="0.7"/>
+          <!-- YouTube icon -->
+          <rect x="598" y="315" width="28" height="20" rx="5" fill="#e83020"/>
+          <polygon points="610,320 610,330 618,325" fill="#fff"/>
+        </svg>
       </div>
 
       <!-- Vignette -->
