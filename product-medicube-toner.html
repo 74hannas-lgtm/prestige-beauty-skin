@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicube Triple Collagen Toner – Prestige Beauty Skin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #faf8f5;
+      font-family: 'Jost', sans-serif;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* ══════════ HEADER BAR ══════════ */
+    .top-bar {
+      text-align: center;
+      padding: 14px 20px;
+      background: #1a1a1a;
+      color: rgba(245,236,228,0.6);
+      font-size: clamp(0.55rem, 1vw, 0.68rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+    .top-bar span { color: #d4a574; }
+
+    /* ══════════ BREADCRUMB ══════════ */
+    .breadcrumb {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 40px;
+      font-size: 0.72rem;
+      color: #aaa;
+      letter-spacing: 0.12em;
+    }
+    .breadcrumb a {
+      color: #b5936a;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ══════════ PRODUCT LAYOUT ══════════ */
+    .product {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 40px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── Image Section ── */
+    .product-image {
+      position: relative;
+      background: linear-gradient(135deg, #f5ede4 0%, #ecddd0 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      min-height: 560px;
+      overflow: hidden;
+    }
+    .product-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(212,165,116,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .product-image svg {
+      position: relative;
+      z-index: 1;
+      height: 420px;
+      width: auto;
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.15));
+    }
+    .img-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(212,165,116,0.15);
+      border: 1px solid rgba(212,165,116,0.4);
+      color: #b5936a;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    /* ── Info Section ── */
+    .product-info {
+      padding-top: 20px;
+    }
+
+    .brand-line {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b5936a;
+      margin-bottom: 12px;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .product-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      font-style: italic;
+      color: #b5936a;
+      margin-bottom: 24px;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+    .price-note {
+      font-size: 0.72rem;
+      color: #aaa;
+      margin-bottom: 28px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, #d4a574, transparent);
+      margin-bottom: 28px;
+    }
+
+    /* ── Description ── */
+    .product-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    /* ── Benefits List ── */
+    .benefits {
+      list-style: none;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: #555;
+      line-height: 1.6;
+    }
+    .benefits li .icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(212,165,116,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .benefits li .icon svg {
+      width: 14px;
+      height: 14px;
+    }
+    .benefits li strong {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    /* ── Ritual Section ── */
+    .ritual-title {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b5936a;
+      margin-bottom: 12px;
+    }
+    .ritual-text {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    /* ── Key Ingredients ── */
+    .ingredients-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .ingredient-pill {
+      background: rgba(212,165,116,0.1);
+      border: 1px solid rgba(212,165,116,0.25);
+      color: #b5936a;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 100px;
+    }
+
+    /* ── CTA Buttons ── */
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .btn-cart {
+      flex: 1;
+      padding: 16px 30px;
+      background: #1a1a1a;
+      color: #faf8f5;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-cart:hover { background: #b5936a; }
+    .btn-wish {
+      width: 52px;
+      height: 52px;
+      border: 1px solid #ddd;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .btn-wish:hover { border-color: #b5936a; }
+    .btn-wish svg { width: 20px; height: 20px; stroke: #aaa; fill: none; }
+    .btn-wish:hover svg { stroke: #b5936a; }
+
+    /* ── Product Meta ── */
+    .meta-row {
+      display: flex;
+      gap: 28px;
+      font-size: 0.72rem;
+      color: #aaa;
+      letter-spacing: 0.1em;
+    }
+    .meta-row span { color: #555; }
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media (max-width: 820px) {
+      .product {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 20px 24px 60px;
+      }
+      .product-image {
+        min-height: 400px;
+        padding: 40px 20px;
+      }
+      .product-image svg { height: 320px; }
+      .breadcrumb { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Prestige Beauty Skin</span> &nbsp;·&nbsp; Livraison offerte dès 49 &euro; d'achat
+  </div>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="#">Accueil</a> &nbsp;/&nbsp;
+    <a href="#">K-Beauty</a> &nbsp;/&nbsp;
+    <a href="#">Toners</a> &nbsp;/&nbsp;
+    Medicube Triple Collagen Toner
+  </nav>
+
+  <!-- Product Section -->
+  <section class="product">
+
+    <!-- Image -->
+    <div class="product-image">
+      <span class="img-badge">K-Beauty</span>
+      <svg viewBox="0 0 140 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cap -->
+        <rect x="20" y="0" width="100" height="50" rx="8" fill="url(#cap)"/>
+        <rect x="25" y="48" width="90" height="6" rx="3" fill="#c9948a"/>
+        <!-- Bottle body -->
+        <rect x="15" y="54" width="110" height="320" rx="22" fill="url(#bottle)"/>
+        <!-- Glass highlight -->
+        <rect x="22" y="60" width="20" height="280" rx="10" fill="rgba(255,255,255,0.12)"/>
+        <!-- Label area -->
+        <rect x="30" y="160" width="80" height="140" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <!-- Brand text -->
+        <text x="70" y="195" font-family="Jost,sans-serif" font-size="9" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-weight="300" letter-spacing="0.15em">medicube</text>
+        <!-- Product name -->
+        <text x="70" y="225" font-family="Jost,sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="500" letter-spacing="0.08em">TRIPLE</text>
+        <text x="70" y="242" font-family="Jost,sans-serif" font-size="11" fill="rgba(255,255,255,0.8)" text-anchor="middle" font-weight="500" letter-spacing="0.08em">COLLAGEN</text>
+        <text x="70" y="259" font-family="Jost,sans-serif" font-size="9" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-weight="300" letter-spacing="0.12em">TONER</text>
+        <!-- Subtext -->
+        <text x="70" y="282" font-family="Jost,sans-serif" font-size="6" fill="rgba(255,255,255,0.35)" text-anchor="middle">For all skin types</text>
+        <!-- Bottom reflection -->
+        <ellipse cx="70" cy="376" rx="50" ry="6" fill="rgba(200,140,120,0.2)"/>
+        <!-- Liquid level hint -->
+        <rect x="18" y="300" width="104" height="70" rx="20" fill="rgba(220,168,152,0.15)"/>
+        <defs>
+          <linearGradient id="cap" x1="20" y1="0" x2="120" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e0b8a8"/>
+            <stop offset="50%" stop-color="#d4a090"/>
+            <stop offset="100%" stop-color="#c89080"/>
+          </linearGradient>
+          <linearGradient id="bottle" x1="15" y1="54" x2="125" y2="374" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f0c8b8"/>
+            <stop offset="40%" stop-color="#e8b0a0"/>
+            <stop offset="100%" stop-color="#c88878"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+
+      <p class="brand-line">Medicube &middot; Toner</p>
+      <h1 class="product-title">Triple Collagen Toner</h1>
+      <p class="product-subtitle">For All Skin Types &middot; 200 ml</p>
+
+      <div class="price">29,90 &euro;</div>
+      <p class="price-note">Taxes incluses &middot; Livraison calcul&eacute;e &agrave; l'&eacute;tape suivante</p>
+
+      <div class="divider"></div>
+
+      <h2 class="product-headline">R&eacute;v&eacute;lez une peau repulp&eacute;e et &eacute;clatante de jeunesse.</h2>
+
+      <p class="product-desc">
+        Le Triple Collagen Toner de Medicube est une lotion tonique haute performance
+        enrichie en <strong>triple complexe de collag&egrave;ne</strong> qui p&eacute;n&egrave;tre en
+        profondeur pour hydrater, repulper et raffermir votre peau d&egrave;s la premi&egrave;re
+        application.
+      </p>
+
+      <ul class="benefits">
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b5936a" stroke-width="2" stroke-linecap="round">
+              <path d="M12 2L12 22M2 12h20"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Triple action collag&egrave;ne</strong> &mdash; 3 types de collag&egrave;ne aux poids
+            mol&eacute;culaires diff&eacute;rents pour une hydratation multicouche, de la surface
+            jusqu'aux couches profondes de l'&eacute;piderme.
+          </div>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b5936a" stroke-width="2" stroke-linecap="round">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Effet repulpant imm&eacute;diat</strong> &mdash; Lisse visiblement les ridules et
+            redonne du rebond &agrave; la peau pour un teint plus jeune et lumineux.
+          </div>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b5936a" stroke-width="2" stroke-linecap="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Hydratation longue dur&eacute;e</strong> &mdash; Une formule aqueuse et l&eacute;g&egrave;re
+            qui nourrit sans laisser de film gras, pour un confort toute la journ&eacute;e.
+          </div>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b5936a" stroke-width="2" stroke-linecap="round">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Convient &agrave; tous les types de peau</strong> &mdash; Texture douce et apaisante,
+            id&eacute;ale m&ecirc;me pour les peaux sensibles et r&eacute;actives.
+          </div>
+        </li>
+      </ul>
+
+      <p class="ritual-title">Rituel d'application</p>
+      <p class="ritual-text">
+        Apr&egrave;s le nettoyage, versez une quantit&eacute; g&eacute;n&eacute;reuse dans la paume de vos mains
+        ou sur un coton. Tapotez d&eacute;licatement sur l'ensemble du visage et du cou pour
+        favoriser l'absorption. Utilisez matin et soir comme premi&egrave;re &eacute;tape de votre
+        routine soin.
+      </p>
+
+      <div class="ingredients-row">
+        <span class="ingredient-pill">Triple Collag&egrave;ne</span>
+        <span class="ingredient-pill">Acide Hyaluronique</span>
+        <span class="ingredient-pill">Peptides</span>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-cart">Ajouter au panier</button>
+        <button class="btn-wish">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="meta-row">
+        <div>Contenance : <span>200 ml</span></div>
+        <div>R&eacute;f : <span>MCB-TCT-200</span></div>
+        <div>Cat&eacute;gorie : <span>Toners</span></div>
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
