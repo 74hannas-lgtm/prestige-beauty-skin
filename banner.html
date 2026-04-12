@@ -3,116 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bannière – Prestige Beauty Skin</title>
+  <title>Bannière Carrousel – Prestige Beauty Skin</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #1a1a1a;
+      background: #111;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      gap: 48px;
-      padding: 48px 24px;
       font-family: 'Jost', sans-serif;
+      overflow: hidden;
     }
 
-    .label {
-      color: rgba(255,255,255,0.35);
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      text-align: center;
+    /* ══════════ SLIDER WRAPPER ══════════ */
+    .slider-wrap {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .slide {
+      width: 33.333%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
     }
 
     /* ══════════════════════════════════
-       MODÈLE 1 – Élégant Rose Gold
+       SLIDE 1 – Luxe Sombre / Rose Gold
     ══════════════════════════════════ */
-    .banner-1 {
-      position: relative;
-      width: 1200px;
-      max-width: 100%;
-      height: 400px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: linear-gradient(120deg, #1c0f0a 0%, #3d1f14 40%, #2a1209 100%);
-      display: flex;
-      align-items: center;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    .slide-1 {
+      background: linear-gradient(120deg, #1c0f0a 0%, #3d1f14 45%, #2a1209 100%);
     }
 
-    .banner-1 .bg-orb {
+    .slide-1 .orb {
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
     }
-    .banner-1 .orb-1 {
-      width: 500px; height: 500px;
-      top: -100px; right: -80px;
-      background: radial-gradient(circle, rgba(212,165,116,0.18) 0%, transparent 70%);
+    .slide-1 .orb-a {
+      width: 60vw; height: 60vw;
+      top: -15vw; right: -10vw;
+      background: radial-gradient(circle, rgba(212,165,116,0.15) 0%, transparent 65%);
     }
-    .banner-1 .orb-2 {
-      width: 300px; height: 300px;
-      bottom: -80px; left: 200px;
-      background: radial-gradient(circle, rgba(212,165,116,0.10) 0%, transparent 70%);
+    .slide-1 .orb-b {
+      width: 35vw; height: 35vw;
+      bottom: -10vw; left: 25vw;
+      background: radial-gradient(circle, rgba(212,165,116,0.08) 0%, transparent 65%);
     }
 
-    .banner-1 .content {
+    .slide-1 .gold-line {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, #d4a574 30%, #d4a574 70%, transparent);
+    }
+
+    .slide-1 .content {
       position: relative;
       z-index: 2;
-      padding: 0 72px;
+      padding: 0 8vw;
       flex: 1;
     }
 
-    .banner-1 .eyebrow {
+    .slide-1 .eyebrow {
       display: inline-block;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.68rem;
+      font-size: clamp(0.55rem, 1vw, 0.7rem);
       font-weight: 500;
       letter-spacing: 0.4em;
       text-transform: uppercase;
       color: #d4a574;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(212,165,116,0.3);
     }
-
-    .banner-1 h1 {
+    .slide-1 h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 4rem;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
       font-weight: 300;
       color: #f5ece4;
       line-height: 1.05;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .banner-1 h1 em {
-      font-style: italic;
-      color: #d4a574;
-    }
-
-    .banner-1 .sub {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.85rem;
+    .slide-1 h1 em { font-style: italic; color: #d4a574; }
+    .slide-1 .sub {
+      font-size: clamp(0.65rem, 1.1vw, 0.85rem);
       font-weight: 300;
-      color: rgba(245,236,228,0.55);
-      letter-spacing: 0.12em;
-      margin-bottom: 36px;
+      color: rgba(245,236,228,0.45);
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      margin-bottom: 40px;
     }
-
-    .banner-1 .cta {
+    .slide-1 .cta {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: transparent;
+      gap: 14px;
       border: 1px solid #d4a574;
       color: #d4a574;
-      padding: 14px 32px;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.72rem;
+      padding: 15px 34px;
+      font-size: clamp(0.6rem, 1vw, 0.73rem);
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
@@ -120,44 +123,31 @@
       cursor: pointer;
       transition: all 0.3s;
     }
-    .banner-1 .cta:hover {
-      background: #d4a574;
-      color: #1c0f0a;
-    }
-    .banner-1 .cta svg { transition: transform 0.3s; }
-    .banner-1 .cta:hover svg { transform: translateX(4px); }
+    .slide-1 .cta:hover { background: #d4a574; color: #1c0f0a; }
 
-    .banner-1 .visual {
+    .slide-1 .visual {
       position: relative;
       z-index: 2;
-      width: 380px;
+      width: 35vw;
+      max-width: 480px;
       flex-shrink: 0;
       height: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
-
-    /* produits en silhouette décorative */
-    .banner-1 .visual svg {
+    .slide-1 .visual svg {
       height: 105%;
       width: auto;
-      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+      filter: drop-shadow(0 20px 50px rgba(0,0,0,0.6));
     }
 
-    .banner-1 .gold-line {
+    .slide-1 .badge {
       position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: linear-gradient(to bottom, transparent, #d4a574 30%, #d4a574 70%, transparent);
-    }
-
-    /* badge promo */
-    .banner-1 .badge {
-      position: absolute;
-      top: 32px; right: 32px;
+      top: 8%; right: 3%;
       z-index: 3;
-      width: 72px; height: 72px;
+      width: clamp(60px, 7vw, 90px);
+      height: clamp(60px, 7vw, 90px);
       border-radius: 50%;
       border: 1px solid #d4a574;
       display: flex;
@@ -165,501 +155,528 @@
       align-items: center;
       justify-content: center;
       color: #d4a574;
-      font-family: 'Jost', sans-serif;
     }
-    .banner-1 .badge .pct { font-size: 1.3rem; font-weight: 600; line-height: 1; }
-    .banner-1 .badge .off { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .slide-1 .badge .pct { font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; line-height: 1; }
+    .slide-1 .badge .off { font-size: clamp(0.45rem, 0.8vw, 0.6rem); letter-spacing: 0.2em; text-transform: uppercase; }
 
     /* ══════════════════════════════════
-       MODÈLE 2 – Épuré Blanc Minimaliste
+       SLIDE 2 – Blanc Minimaliste
     ══════════════════════════════════ */
-    .banner-2 {
-      position: relative;
-      width: 1200px;
-      max-width: 100%;
-      height: 400px;
-      border-radius: 4px;
-      overflow: hidden;
+    .slide-2 {
       background: #faf8f5;
-      display: flex;
       align-items: stretch;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
     }
 
-    .banner-2 .left-panel {
-      width: 55%;
+    .slide-2 .left {
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 64px;
+      padding: 0 8vw;
     }
-
-    .banner-2 .tag {
-      font-size: 0.65rem;
+    .slide-2 .tag {
+      font-size: clamp(0.55rem, 1vw, 0.68rem);
       font-weight: 500;
-      letter-spacing: 0.45em;
+      letter-spacing: 0.4em;
       text-transform: uppercase;
       color: #b5936a;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-
-    .banner-2 h1 {
+    .slide-2 h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.4rem;
+      font-size: clamp(2.4rem, 5.5vw, 5rem);
       font-weight: 600;
       color: #1a1a1a;
-      line-height: 1.1;
-      margin-bottom: 16px;
+      line-height: 1.08;
+      margin-bottom: 20px;
     }
-    .banner-2 h1 span { color: #b5936a; }
-
-    .banner-2 p {
-      font-size: 0.82rem;
+    .slide-2 h1 span { color: #b5936a; }
+    .slide-2 p {
+      font-size: clamp(0.75rem, 1.2vw, 0.88rem);
       font-weight: 300;
-      color: #666;
-      line-height: 1.7;
-      max-width: 340px;
-      margin-bottom: 32px;
+      color: #777;
+      line-height: 1.75;
+      max-width: 400px;
+      margin-bottom: 38px;
     }
-
-    .banner-2 .cta-group {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .banner-2 .btn-primary {
+    .slide-2 .cta-group { display: flex; align-items: center; gap: 28px; }
+    .slide-2 .btn-primary {
       background: #1a1a1a;
       color: #faf8f5;
-      padding: 14px 30px;
-      font-size: 0.7rem;
+      padding: 15px 34px;
+      font-size: clamp(0.6rem, 1vw, 0.73rem);
       font-weight: 500;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
       border: none;
+      cursor: pointer;
     }
-
-    .banner-2 .btn-link {
-      font-size: 0.7rem;
+    .slide-2 .btn-link {
+      font-size: clamp(0.6rem, 1vw, 0.73rem);
       font-weight: 400;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #999;
+      color: #aaa;
       text-decoration: underline;
       text-underline-offset: 4px;
       cursor: pointer;
+      background: none;
+      border: none;
     }
 
-    .banner-2 .right-panel {
-      width: 45%;
+    .slide-2 .right {
+      width: 42%;
+      flex-shrink: 0;
       position: relative;
       background: linear-gradient(135deg, #f0ebe3 0%, #e8ddd0 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
-
-    .banner-2 .right-panel::before {
+    .slide-2 .right::before {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 60% 30%, rgba(181,147,106,0.15) 0%, transparent 60%);
+      background: radial-gradient(circle at 60% 30%, rgba(181,147,106,0.15) 0%, transparent 60%);
     }
-
-    .banner-2 .divider {
+    .slide-2 .sep {
       position: absolute;
       left: 0; top: 10%; bottom: 10%;
       width: 1px;
       background: linear-gradient(to bottom, transparent, #c9a882 50%, transparent);
     }
-
-    .banner-2 .products-grid {
+    .slide-2 .pills {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 24px;
+      gap: 14px;
+      padding: 28px;
       position: relative;
       z-index: 1;
     }
-
-    .banner-2 .prod-pill {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(8px);
-      border-radius: 2px;
-      padding: 12px 14px;
+    .slide-2 .pill {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 3px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-
-    .banner-2 .prod-dot {
-      width: 10px; height: 10px;
+    .slide-2 .dot {
+      width: 11px; height: 11px;
       border-radius: 50%;
       flex-shrink: 0;
     }
-
-    .banner-2 .prod-info { line-height: 1.3; }
-    .banner-2 .prod-brand { font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
-    .banner-2 .prod-name { font-size: 0.68rem; font-weight: 400; color: #333; }
+    .slide-2 .pi { line-height: 1.35; }
+    .slide-2 .pb { font-size: clamp(0.52rem, 0.9vw, 0.6rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; }
+    .slide-2 .pn { font-size: clamp(0.62rem, 1vw, 0.72rem); color: #444; }
 
     /* ══════════════════════════════════
-       MODÈLE 3 – Gradient Moderne Vert/K-Beauty
+       SLIDE 3 – K-Beauty Vert Moderne
     ══════════════════════════════════ */
-    .banner-3 {
-      position: relative;
-      width: 1200px;
-      max-width: 100%;
-      height: 400px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0d2818 0%, #1a4a2a 50%, #0f3020 100%);
-      display: flex;
-      align-items: center;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    .slide-3 {
+      background: linear-gradient(135deg, #0d2818 0%, #1a4a2a 55%, #0f3020 100%);
     }
 
-    .banner-3 .geo {
+    .slide-3 .geo {
       position: absolute;
+      border-radius: 50%;
       pointer-events: none;
     }
-    .banner-3 .geo-1 {
-      top: -60px; left: -60px;
-      width: 280px; height: 280px;
-      border: 1px solid rgba(180,220,160,0.12);
-      border-radius: 50%;
-    }
-    .banner-3 .geo-2 {
-      top: 20px; left: 20px;
-      width: 160px; height: 160px;
-      border: 1px solid rgba(180,220,160,0.08);
-      border-radius: 50%;
-    }
-    .banner-3 .geo-3 {
-      bottom: -80px; right: 320px;
-      width: 240px; height: 240px;
-      border: 1px solid rgba(180,220,160,0.10);
-      border-radius: 50%;
-    }
+    .slide-3 .g1 { width: 40vw; height: 40vw; top: -10vw; left: -8vw; border: 1px solid rgba(180,220,100,0.10); }
+    .slide-3 .g2 { width: 22vw; height: 22vw; top: 2vw; left: 2vw; border: 1px solid rgba(180,220,100,0.07); }
+    .slide-3 .g3 { width: 30vw; height: 30vw; bottom: -10vw; right: 30vw; border: 1px solid rgba(180,220,100,0.08); }
 
-    .banner-3 .content {
+    .slide-3 .content {
       position: relative;
       z-index: 2;
-      padding: 0 72px;
+      padding: 0 8vw;
       flex: 1;
     }
-
-    .banner-3 .pill {
+    .slide-3 .pill-tag {
       display: inline-block;
-      background: rgba(180,220,100,0.15);
-      border: 1px solid rgba(180,220,100,0.35);
+      background: rgba(180,220,100,0.12);
+      border: 1px solid rgba(180,220,100,0.32);
       color: #b4dc64;
-      font-size: 0.65rem;
+      font-size: clamp(0.55rem, 1vw, 0.68rem);
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 100px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
-
-    .banner-3 h1 {
+    .slide-3 h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.6rem;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
       font-weight: 300;
       color: #f0f8ec;
-      line-height: 1.1;
-      margin-bottom: 16px;
+      line-height: 1.08;
+      margin-bottom: 18px;
     }
-    .banner-3 h1 strong {
-      font-weight: 600;
-      color: #b4dc64;
-    }
-
-    .banner-3 .desc {
-      font-size: 0.82rem;
+    .slide-3 h1 strong { font-weight: 600; color: #b4dc64; }
+    .slide-3 .desc {
+      font-size: clamp(0.75rem, 1.2vw, 0.88rem);
       font-weight: 300;
-      color: rgba(240,248,236,0.55);
-      line-height: 1.75;
-      max-width: 380px;
-      margin-bottom: 36px;
+      color: rgba(240,248,236,0.5);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 38px;
     }
-
-    .banner-3 .actions {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .banner-3 .btn {
-      display: inline-block;
-      padding: 13px 28px;
-      font-size: 0.7rem;
+    .slide-3 .actions { display: flex; gap: 16px; align-items: center; }
+    .slide-3 .btn {
+      padding: 14px 30px;
+      font-size: clamp(0.6rem, 1vw, 0.73rem);
       font-weight: 500;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      text-decoration: none;
       cursor: pointer;
       border: none;
     }
-    .banner-3 .btn-solid {
-      background: #b4dc64;
-      color: #0d2818;
-    }
-    .banner-3 .btn-outline {
-      background: transparent;
-      border: 1px solid rgba(180,220,100,0.4);
-      color: rgba(240,248,236,0.7);
-    }
+    .slide-3 .bs { background: #b4dc64; color: #0d2818; }
+    .slide-3 .bo { background: transparent; border: 1px solid rgba(180,220,100,0.35); color: rgba(240,248,236,0.7); }
 
-    .banner-3 .visual-right {
+    .slide-3 .card-mini {
       position: relative;
       z-index: 2;
-      width: 340px;
+      width: 30vw;
+      max-width: 320px;
       flex-shrink: 0;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .banner-3 .product-card-mini {
+      margin-right: 6vw;
       background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(180,220,100,0.2);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: clamp(16px, 2.5vw, 28px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      width: 240px;
+      gap: 16px;
     }
-
-    .banner-3 .featured-badge {
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+    .slide-3 .card-badge {
+      font-size: clamp(0.55rem, 0.9vw, 0.65rem);
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: #b4dc64;
       font-weight: 500;
     }
-
-    .banner-3 .product-img-placeholder {
-      height: 120px;
-      background: linear-gradient(135deg, rgba(180,220,100,0.1), rgba(180,220,100,0.05));
-      border-radius: 6px;
+    .slide-3 .img-ph {
+      height: clamp(80px, 15vw, 160px);
+      background: linear-gradient(135deg, rgba(180,220,100,0.1), rgba(180,220,100,0.04));
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      color: rgba(180,220,100,0.5);
-      letter-spacing: 0.05em;
+      font-size: clamp(1rem, 2vw, 1.6rem);
+      color: rgba(180,220,100,0.45);
     }
+    .slide-3 .cbrand { font-size: clamp(0.52rem, 0.9vw, 0.62rem); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(240,248,236,0.4); }
+    .slide-3 .cname { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 1.8vw, 1.3rem); color: #f0f8ec; line-height: 1.2; }
+    .slide-3 .cprice { font-size: clamp(0.7rem, 1.1vw, 0.85rem); color: #b4dc64; font-weight: 500; }
 
-    .banner-3 .product-info-mini .brand {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(240,248,236,0.4);
-    }
-    .banner-3 .product-info-mini .name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      color: #f0f8ec;
-      line-height: 1.2;
-    }
-    .banner-3 .product-info-mini .price {
-      font-size: 0.75rem;
-      color: #b4dc64;
-      font-weight: 500;
-    }
-
-    .labels-row {
+    /* ══════════ CONTROLS ══════════ */
+    .controls {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
       display: flex;
       align-items: center;
       gap: 20px;
-      width: 1200px;
-      max-width: 100%;
     }
-    .labels-row .model-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
-      white-space: nowrap;
+
+    .dots {
+      display: flex;
+      gap: 10px;
     }
-    .labels-row .line {
-      flex: 1;
-      height: 1px;
+    .dot-btn {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s;
+      padding: 0;
+    }
+    .dot-btn.active {
+      width: 28px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.85);
+    }
+
+    .arr {
+      width: 44px; height: 44px;
+      border-radius: 50%;
       background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      font-size: 1rem;
     }
+    .arr:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+    /* Progress bar */
+    .progress-bar {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.6);
+      width: 0%;
+      z-index: 100;
+      transition: width linear;
+    }
+
+    /* Slide counter */
+    .counter {
+      position: absolute;
+      top: 32px; right: 40px;
+      z-index: 100;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.3);
+    }
+    .counter span { color: rgba(255,255,255,0.7); }
   </style>
 </head>
 <body>
 
-  <!-- Label modèle 1 -->
-  <div class="labels-row">
-    <span class="model-label">Modèle 1 — Luxe Sombre / Rose Gold</span>
-    <div class="line"></div>
-  </div>
+<div class="slider-wrap" id="sliderWrap">
 
-  <!-- ═══════════════ BANNIÈRE 1 ═══════════════ -->
-  <div class="banner-1">
-    <div class="gold-line"></div>
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
+  <div class="slides" id="slides">
 
-    <div class="content">
-      <span class="eyebrow">Prestige Beauty Skin &nbsp;·&nbsp; K-Beauty Expertise</span>
-      <h1>Votre peau mérite<br>le <em>meilleur</em>.</h1>
-      <p class="sub">Soins d'exception · Ingrédients cliniquement prouvés</p>
-      <a class="cta" href="#">
-        Découvrir la collection
-        <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
-          <path d="M1 5h14M10 1l5 4-5 4" stroke="#d4a574" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- ═══ SLIDE 1 ═══ -->
+    <div class="slide slide-1">
+      <div class="gold-line"></div>
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+
+      <div class="content">
+        <span class="eyebrow">Prestige Beauty Skin &nbsp;·&nbsp; K-Beauty Expertise</span>
+        <h1>Votre peau mérite<br>le <em>meilleur</em>.</h1>
+        <p class="sub">Soins d'exception · Ingrédients cliniquement prouvés</p>
+        <a class="cta" href="#">
+          Découvrir la collection
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+            <path d="M1 5h14M10 1l5 4-5 4" stroke="#d4a574" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="visual">
+        <svg viewBox="0 0 260 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tube Cellmax -->
+          <rect x="85" y="40" width="44" height="155" rx="10" fill="url(#s1g1)" opacity="0.92"/>
+          <rect x="99" y="193" width="16" height="36" rx="5" fill="#c0c0a8" opacity="0.85"/>
+          <rect x="83" y="32" width="48" height="16" rx="5" fill="#d8d8c0" opacity="0.9"/>
+          <rect x="87" y="44" width="40" height="14" rx="2" fill="#b8d840" opacity="0.75"/>
+          <text x="107" y="120" font-family="Jost,sans-serif" font-size="8" fill="#555" text-anchor="middle" transform="rotate(-90 107 120)">RETINAL SHOT</text>
+          <!-- Toner Medicube -->
+          <rect x="170" y="130" width="50" height="155" rx="17" fill="url(#s1g4)" opacity="0.92"/>
+          <ellipse cx="195" cy="128" rx="25" ry="10" fill="#dca898" opacity="0.95"/>
+          <text x="195" y="215" font-family="Jost,sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" text-anchor="middle">TRIPLE</text>
+          <text x="195" y="225" font-family="Jost,sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" text-anchor="middle">COLLAGEN</text>
+          <!-- Jar Collagen -->
+          <ellipse cx="110" cy="368" rx="52" ry="16" fill="#e87090" opacity="0.55"/>
+          <rect x="58" y="330" width="104" height="44" rx="16" fill="url(#s1g2)" opacity="0.92"/>
+          <rect x="61" y="317" width="98" height="20" rx="10" fill="#f090a0" opacity="0.85"/>
+          <!-- Dropper Anua -->
+          <rect x="28" y="240" width="32" height="115" rx="12" fill="url(#s1g3)" opacity="0.92"/>
+          <rect x="38" y="232" width="14" height="16" rx="5" fill="#a8d090" opacity="0.9"/>
+          <circle cx="45" cy="228" r="7" fill="#80c060" opacity="0.95"/>
+          <defs>
+            <linearGradient id="s1g1" x1="85" y1="40" x2="129" y2="195" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e8e8d8"/>
+              <stop offset="100%" stop-color="#b0b098"/>
+            </linearGradient>
+            <linearGradient id="s1g2" x1="58" y1="330" x2="162" y2="374" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f0a0b0"/>
+              <stop offset="100%" stop-color="#c86878"/>
+            </linearGradient>
+            <linearGradient id="s1g3" x1="28" y1="240" x2="60" y2="355" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c8e890"/>
+              <stop offset="100%" stop-color="#78b038"/>
+            </linearGradient>
+            <linearGradient id="s1g4" x1="170" y1="130" x2="220" y2="285" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f0c8b8"/>
+              <stop offset="100%" stop-color="#c88878"/>
+            </linearGradient>
+          </defs>
         </svg>
-      </a>
-    </div>
+      </div>
 
-    <div class="visual">
-      <!-- Silhouettes produits décoratives -->
-      <svg viewBox="0 0 220 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tube (Cellmax) -->
-        <rect x="70" y="30" width="36" height="130" rx="8" fill="url(#g1)" opacity="0.9"/>
-        <rect x="82" y="158" width="12" height="30" rx="4" fill="#c8c8b0" opacity="0.8"/>
-        <rect x="68" y="24" width="40" height="14" rx="4" fill="#d8d8c0" opacity="0.9"/>
-        <rect x="72" y="34" width="32" height="12" rx="2" fill="#b8d840" opacity="0.7"/>
-        <!-- Jar (Collagen Cream) -->
-        <ellipse cx="145" cy="280" rx="40" ry="12" fill="#e8708090" opacity="0.6"/>
-        <rect x="105" y="250" width="80" height="36" rx="12" fill="url(#g2)" opacity="0.9"/>
-        <rect x="108" y="240" width="74" height="16" rx="8" fill="#f090a0" opacity="0.8"/>
-        <!-- Dropper (Anua) -->
-        <rect x="22" y="200" width="28" height="100" rx="10" fill="url(#g3)" opacity="0.9"/>
-        <rect x="30" y="195" width="12" height="14" rx="4" fill="#a8d090" opacity="0.8"/>
-        <circle cx="36" cy="192" r="5" fill="#80c060" opacity="0.9"/>
-        <!-- Toner (Medicube) -->
-        <rect x="155" y="120" width="42" height="130" rx="14" fill="url(#g4)" opacity="0.9"/>
-        <ellipse cx="176" cy="118" rx="21" ry="8" fill="#e0a090" opacity="0.9"/>
-        <defs>
-          <linearGradient id="g1" x1="70" y1="30" x2="106" y2="160" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#e8e8d8"/>
-            <stop offset="100%" stop-color="#b8b8a0"/>
-          </linearGradient>
-          <linearGradient id="g2" x1="105" y1="250" x2="185" y2="286" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f0a0b0"/>
-            <stop offset="100%" stop-color="#d07080"/>
-          </linearGradient>
-          <linearGradient id="g3" x1="22" y1="200" x2="50" y2="300" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#c8e890"/>
-            <stop offset="100%" stop-color="#80b840"/>
-          </linearGradient>
-          <linearGradient id="g4" x1="155" y1="120" x2="197" y2="250" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f0c8b8"/>
-            <stop offset="100%" stop-color="#d09080"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
-
-    <div class="badge">
-      <span class="pct">-20%</span>
-      <span class="off">Offre</span>
-    </div>
-  </div>
-
-  <!-- Label modèle 2 -->
-  <div class="labels-row">
-    <span class="model-label">Modèle 2 — Épuré Blanc / Minimaliste</span>
-    <div class="line"></div>
-  </div>
-
-  <!-- ═══════════════ BANNIÈRE 2 ═══════════════ -->
-  <div class="banner-2">
-    <div class="left-panel">
-      <p class="tag">Nouvelle collection · Printemps 2025</p>
-      <h1>La science<br>au service<br>de votre <span>beauté</span>.</h1>
-      <p>Des formules actives d'exception, soigneusement sélectionnées pour sublimer votre routine soin quotidienne.</p>
-      <div class="cta-group">
-        <button class="btn-primary">Acheter maintenant</button>
-        <span class="btn-link">En savoir plus</span>
+      <div class="badge">
+        <span class="pct">-20%</span>
+        <span class="off">Offre</span>
       </div>
     </div>
 
-    <div class="right-panel">
-      <div class="divider"></div>
-      <div class="products-grid">
-        <div class="prod-pill">
-          <div class="prod-dot" style="background:#c8d870;"></div>
-          <div class="prod-info">
-            <div class="prod-brand">Cellmax</div>
-            <div class="prod-name">Retinal Shot Booster</div>
-          </div>
+    <!-- ═══ SLIDE 2 ═══ -->
+    <div class="slide slide-2">
+      <div class="left">
+        <p class="tag">Nouvelle collection · Printemps 2025</p>
+        <h1>La science<br>au service<br>de votre <span>beauté</span>.</h1>
+        <p>Des formules actives d'exception, soigneusement sélectionnées pour sublimer votre routine soin quotidienne.</p>
+        <div class="cta-group">
+          <button class="btn-primary">Acheter maintenant</button>
+          <button class="btn-link">En savoir plus</button>
         </div>
-        <div class="prod-pill">
-          <div class="prod-dot" style="background:#f09090;"></div>
-          <div class="prod-info">
-            <div class="prod-brand">Pediouse</div>
-            <div class="prod-name">Triple Collagen Cream</div>
+      </div>
+
+      <div class="right">
+        <div class="sep"></div>
+        <div class="pills">
+          <div class="pill">
+            <div class="dot" style="background:#c8d870;"></div>
+            <div class="pi">
+              <div class="pb">Cellmax</div>
+              <div class="pn">Retinal Shot Booster</div>
+            </div>
           </div>
-        </div>
-        <div class="prod-pill">
-          <div class="prod-dot" style="background:#80c860;"></div>
-          <div class="prod-info">
-            <div class="prod-brand">Anua</div>
-            <div class="prod-name">Azelaic Acid 10+ Serum</div>
+          <div class="pill">
+            <div class="dot" style="background:#f09090;"></div>
+            <div class="pi">
+              <div class="pb">Pediouse</div>
+              <div class="pn">Triple Collagen Cream</div>
+            </div>
           </div>
-        </div>
-        <div class="prod-pill">
-          <div class="prod-dot" style="background:#e0a898;"></div>
-          <div class="prod-info">
-            <div class="prod-brand">Medicube</div>
-            <div class="prod-name">Triple Collagen Toner</div>
+          <div class="pill">
+            <div class="dot" style="background:#80c860;"></div>
+            <div class="pi">
+              <div class="pb">Anua</div>
+              <div class="pn">Azelaic Acid 10+ Serum</div>
+            </div>
+          </div>
+          <div class="pill">
+            <div class="dot" style="background:#e0a898;"></div>
+            <div class="pi">
+              <div class="pb">Medicube</div>
+              <div class="pn">Triple Collagen Toner</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Label modèle 3 -->
-  <div class="labels-row">
-    <span class="model-label">Modèle 3 — K-Beauty Vert Moderne</span>
-    <div class="line"></div>
-  </div>
+    <!-- ═══ SLIDE 3 ═══ -->
+    <div class="slide slide-3">
+      <div class="geo g1"></div>
+      <div class="geo g2"></div>
+      <div class="geo g3"></div>
 
-  <!-- ═══════════════ BANNIÈRE 3 ═══════════════ -->
-  <div class="banner-3">
-    <div class="geo geo-1"></div>
-    <div class="geo geo-2"></div>
-    <div class="geo geo-3"></div>
-
-    <div class="content">
-      <div class="pill">✦ K-Beauty · Ingrédients Actifs</div>
-      <h1>Révélez l'éclat<br>de votre <strong>peau.</strong></h1>
-      <p class="desc">Nos soins K-Beauty associent innovation scientifique et ingrédients naturels pour une peau visiblement transformée dès les premières semaines.</p>
-      <div class="actions">
-        <button class="btn btn-solid">Voir les produits</button>
-        <button class="btn btn-outline">Notre histoire →</button>
-      </div>
-    </div>
-
-    <div class="visual-right">
-      <div class="product-card-mini">
-        <span class="featured-badge">★ Best-seller</span>
-        <div class="product-img-placeholder">Anua</div>
-        <div class="product-info-mini">
-          <div class="brand">Anua · Sérum</div>
-          <div class="name">Azelaic Acid 10+<br>Hyaluron Serum</div>
-          <div class="price">34,90 €</div>
+      <div class="content">
+        <div class="pill-tag">✦ K-Beauty · Ingrédients Actifs</div>
+        <h1>Révélez l'éclat<br>de votre <strong>peau.</strong></h1>
+        <p class="desc">Nos soins K-Beauty associent innovation scientifique et ingrédients naturels pour une peau visiblement transformée dès les premières semaines.</p>
+        <div class="actions">
+          <button class="btn bs">Voir les produits</button>
+          <button class="btn bo">Notre histoire →</button>
         </div>
       </div>
+
+      <div class="card-mini">
+        <span class="card-badge">★ Best-seller</span>
+        <div class="img-ph">Anua</div>
+        <div>
+          <div class="cbrand">Anua · Sérum</div>
+          <div class="cname">Azelaic Acid 10+<br>Hyaluron Serum</div>
+        </div>
+        <div class="cprice">34,90 €</div>
+      </div>
     </div>
+
+  </div><!-- /slides -->
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Slide counter -->
+  <div class="counter">
+    <span id="curSlide">1</span> / 3
   </div>
 
-  <p class="label" style="padding-bottom:12px;">← Cliquez sur un modèle pour le choisir · Dites-moi lequel vous préférez →</p>
+  <!-- Controls -->
+  <div class="controls">
+    <button class="arr" id="prev">&#8592;</button>
+    <div class="dots">
+      <button class="dot-btn active" data-i="0"></button>
+      <button class="dot-btn" data-i="1"></button>
+      <button class="dot-btn" data-i="2"></button>
+    </div>
+    <button class="arr" id="next">&#8594;</button>
+  </div>
+
+</div><!-- /slider-wrap -->
+
+<script>
+  const slides    = document.getElementById('slides');
+  const dotBtns   = document.querySelectorAll('.dot-btn');
+  const bar       = document.getElementById('progressBar');
+  const curLabel  = document.getElementById('curSlide');
+  const DURATION  = 5000; // ms par slide
+
+  let current = 0;
+  let timer   = null;
+  let barAnim = null;
+
+  function goTo(n) {
+    current = (n + 3) % 3;
+    slides.style.transform = `translateX(-${current * 33.333}%)`;
+    dotBtns.forEach((d, i) => d.classList.toggle('active', i === current));
+    curLabel.textContent = current + 1;
+    resetBar();
+  }
+
+  function resetBar() {
+    clearTimeout(timer);
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    // force reflow
+    bar.offsetWidth;
+    bar.style.transition = `width ${DURATION}ms linear`;
+    bar.style.width = '100%';
+    timer = setTimeout(() => goTo(current + 1), DURATION);
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+  dotBtns.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+  // Pause on hover
+  const wrap = document.getElementById('sliderWrap');
+  wrap.addEventListener('mouseenter', () => {
+    clearTimeout(timer);
+    bar.style.animationPlayState = 'paused';
+    // freeze bar width
+    const w = bar.getBoundingClientRect().width / wrap.getBoundingClientRect().width * 100;
+    bar.style.transition = 'none';
+    bar.style.width = w + '%';
+  });
+  wrap.addEventListener('mouseleave', () => {
+    resetBar();
+  });
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Touch / swipe
+  let touchX = 0;
+  wrap.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener('touchend',   e => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
+  });
+
+  // Start
+  goTo(0);
+</script>
 
 </body>
 </html>
