@@ -7,22 +7,34 @@
 
 ## Qui je suis
 
-[À REMPLIR - Nom, rôle, situation professionnelle]
+- **Prénom :** Hanna
+- **Situation pro :** Salariée dans le marketing / communication
+- **Side project :** Créatrice de contenu et future e-commerçante
 
 ---
 
 ## Ce que je fais
 
-[À REMPLIR - Activité principale, projets en cours]
+- **Majdi Corail** : compte TikTok et Instagram dédié aux bijoux de corail. Création de contenu (vidéos, photos, publications).
+- **Prestige Beauty Skin** : projet de boutique en ligne (Shopify) pour vendre des bijoux de corail et des produits de beauté. Site web en cours de construction.
 
 ---
 
 ## Mes objectifs
 
-[À REMPLIR - Objectifs court terme et long terme]
+### Court terme
+- Améliorer le site web Prestige Beauty Skin (design, contenu, fonctionnalités)
+- Lancer la boutique Shopify (bijoux de corail + produits de beauté)
+
+### Long terme
+- Développer la marque Majdi Corail / Prestige Beauty Skin
+- Construire une audience et convertir les abonnés TikTok/Instagram en clients
 
 ---
 
 ## Mon environnement
 
-[À REMPLIR - Outils, technologies, partenaires clés]
+- **E-commerce :** Shopify
+- **Design :** Canva, Figma
+- **Organisation :** Notion, Google Workspace
+- **Réseaux sociaux :** TikTok, Instagram (compte Majdi Corail)
